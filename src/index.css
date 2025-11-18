@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Luxury fintech color palette */
+    --background: 220 25% 6%;
+    --foreground: 210 20% 98%;
+    
+    --card: 220 20% 10%;
+    --card-foreground: 210 20% 98%;
+    
+    --popover: 220 20% 12%;
+    --popover-foreground: 210 20% 98%;
+    
+    /* Deep indigo primary with gold accent */
+    --primary: 230 60% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 230 80% 65%;
+    
+    /* Gold accent for luxury feel */
+    --accent: 45 90% 60%;
+    --accent-foreground: 220 25% 10%;
+    --accent-glow: 45 100% 70%;
+    
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 210 20% 98%;
+    
+    --muted: 220 15% 18%;
+    --muted-foreground: 215 15% 65%;
+    
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 220 15% 20%;
+    --input: 220 15% 18%;
+    --ring: 230 60% 55%;
+    
+    --radius: 1rem;
+    
+    /* Glassmorphism */
+    --glass-bg: 220 20% 12%;
+    --glass-border: 220 20% 25%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(230 60% 55%) 0%, hsl(230 80% 65%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(230 60% 55%) 0%, hsl(45 90% 60%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(220 25% 6%) 0%, hsl(220 20% 8%) 100%);
+    
+    /* Shadows and glows */
+    --shadow-sm: 0 2px 8px hsl(220 25% 3% / 0.4);
+    --shadow-md: 0 4px 16px hsl(220 25% 3% / 0.5);
+    --shadow-lg: 0 8px 32px hsl(220 25% 3% / 0.6);
+    --shadow-glow: 0 0 40px hsl(230 80% 65% / 0.3);
+    --shadow-glow-accent: 0 0 30px hsl(45 100% 70% / 0.4);
+    
+    /* Neumorphism */
+    --neu-light: hsl(220 20% 14%);
+    --neu-dark: hsl(220 25% 8%);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+    font-optical-sizing: auto;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight font-medium;
+  }
+  
+  /* Glassmorphism utility */
+  .glass {
+    background: hsla(var(--glass-bg) / 0.4);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid hsla(var(--glass-border) / 0.2);
+  }
+  
+  /* Neumorphism for buttons */
+  .neu-button {
+    background: hsl(var(--secondary));
+    box-shadow: 
+      6px 6px 12px var(--neu-dark),
+      -6px -6px 12px var(--neu-light);
+    transition: var(--transition-smooth);
+  }
+  
+  .neu-button:hover {
+    box-shadow: 
+      4px 4px 8px var(--neu-dark),
+      -4px -4px 8px var(--neu-light),
+      var(--shadow-glow);
+    transform: translateY(-2px);
+  }
+  
+  .neu-button:active {
+    box-shadow: 
+      inset 3px 3px 6px var(--neu-dark),
+      inset -3px -3px 6px var(--neu-light);
+    transform: translateY(0);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
